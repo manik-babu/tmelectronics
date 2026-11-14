@@ -198,7 +198,9 @@ const cancelOrder = async (orderId: string, userId: string | null) => {
     if (order.status === OrderStatus.CANCELLED) {
         throw new AppError(400, "Order is already canceled");
     }
-
+    if (order.status !== OrderStatus.PENDING) {
+        throw new AppError(400, "You can only cancel orders that are in pending status. Please contact support for further assistance.");
+    }
     await prisma.order.update({
         where: {
             id: orderId,

@@ -96,7 +96,6 @@ const cancelOrder = catchAsync(async (req: Request, res: Response) => {
     const orderId = req.params.orderId as string;
     const userId = req.user === null ? null : req.user?.id as string;
 
-    // Cancel the order using the service
     await publicService.cancelOrder(orderId, userId);
 
     sendResponse(res, {
