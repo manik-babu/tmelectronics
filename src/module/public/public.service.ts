@@ -221,6 +221,38 @@ const getGuestOrderDetails = async (orderIds: string[]) => {
 
     return orders;
 }
+const getOrderDetailsById = async (orderId: string, userId: string | null) => {
+    const order = await prisma.order.findUnique({
+        where: {
+            id: orderId,
+        },
+        include: {
+            orderItems: {
+                include: {
+                    color: {
+                        select: {
+                            name: true,
+                        }
+                    },
+                },
+                omit: {
+                    colorId: true,
+                    orderId: true,
+                }
+            }
+        }
+    });
+
+    if (!order) {
+        throw new AppError(404, "Order not found");
+    }
+
+    if (order.userId && order.userId !== userId) {
+        throw new AppError(403, "You are not authorized to view this order");
+    }
+
+    return order;
+}
 
 export const publicService = {
     getAllCategories,
@@ -232,4 +264,5 @@ export const publicService = {
     productAvailabilityCheck,
     cancelOrder,
     getGuestOrderDetails,
+    getOrderDetailsById,
 }

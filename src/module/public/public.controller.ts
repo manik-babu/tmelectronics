@@ -116,6 +116,19 @@ const getGuestOrderDetails = catchAsync(async (req: Request, res: Response) => {
         data: orderDetails,
     });
 });
+const getOrderDetailsById = catchAsync(async (req: Request, res: Response) => {
+    const orderId = req.params.orderId as string;
+    const userId = req.user === null ? null : req.user?.id as string;
+
+    const orderDetails = await publicService.getOrderDetailsById(orderId, userId);
+
+    sendResponse(res, {
+        code: 200,
+        ok: true,
+        message: "Order details fetched successfully",
+        data: orderDetails,
+    });
+});
 
 export const publicController = {
     gestAllCategories,
@@ -125,4 +138,5 @@ export const publicController = {
     placeOrder,
     cancelOrder,
     getGuestOrderDetails,
+    getOrderDetailsById,
 }
