@@ -21,3 +21,6 @@ export const OrderSchema = z.object({
         quantity: z.number().int().positive("Quantity must be a positive integer"),
     })),
 })
+export const OrderDetailsSchema = z.object({
+    orders: z.array(z.string())
+})

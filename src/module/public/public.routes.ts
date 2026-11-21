@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { publicController } from "./public.controller";
 import validateRequest from "../../middleware/validateRequest";
-import { GuestCartsSchema, OrderSchema } from "./public.validation";
+import { GuestCartsSchema, OrderDetailsSchema, OrderSchema } from "./public.validation";
 import { optionalAuth } from "../../middleware/optionalAuth";
 
 
@@ -18,4 +18,5 @@ router.post("/carts", validateRequest(GuestCartsSchema), publicController.getGue
 // Orders
 router.post("/orders", validateRequest(OrderSchema), publicController.placeOrder);
 router.patch("/orders/:orderId", optionalAuth, publicController.cancelOrder);
+router.get("/orders", validateRequest(OrderDetailsSchema), publicController.getGuestOrderDetails);
 export const publicRouter = router;

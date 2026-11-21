@@ -105,6 +105,17 @@ const cancelOrder = catchAsync(async (req: Request, res: Response) => {
         data: null,
     });
 });
+const getGuestOrderDetails = catchAsync(async (req: Request, res: Response) => {
+    const { orders } = req.body;
+    const orderDetails = await publicService.getGuestOrderDetails(orders);
+
+    sendResponse(res, {
+        code: 200,
+        ok: true,
+        message: "Order details fetched successfully",
+        data: orderDetails,
+    });
+});
 
 export const publicController = {
     gestAllCategories,
@@ -113,4 +124,5 @@ export const publicController = {
     getGuestCartsDetails,
     placeOrder,
     cancelOrder,
+    getGuestOrderDetails,
 }

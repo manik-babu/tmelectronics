@@ -210,6 +210,17 @@ const cancelOrder = async (orderId: string, userId: string | null) => {
         },
     });
 }
+const getGuestOrderDetails = async (orderIds: string[]) => {
+    const orders = await prisma.order.findMany({
+        where: {
+            id: {
+                in: orderIds,
+            },
+        }
+    });
+
+    return orders;
+}
 
 export const publicService = {
     getAllCategories,
@@ -220,4 +231,5 @@ export const publicService = {
     placeOrder,
     productAvailabilityCheck,
     cancelOrder,
+    getGuestOrderDetails,
 }
