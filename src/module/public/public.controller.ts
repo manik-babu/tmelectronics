@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import catchAsync from "../../utils/catchAsync";
 import sendResponse from "../../utils/sendResponse";
 import { publicService } from "./public.service";
-import { GuestCartItem, OrderDetails, OrderProduct, OrderProductDetails, OrderRequest } from "./public.interface";
+import { GuestCartItem, OrderProduct, OrderRequest } from "./public.interface";
 
 const gestAllCategories = catchAsync(async (req: Request, res: Response) => {
     const categories = await publicService.getAllCategories();
