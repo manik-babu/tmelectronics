@@ -20,3 +20,7 @@ export const editProductSchema = z.object({
     discounted_price: z.number().positive("Discounted price must be a positive number").nullable(),
     offer_name: z.string().min(1, "Offer name is required").nullable(),
 });
+export const editProductColorSchema = z.object({
+    name: z.string().min(1, "Color name is required"),
+    stock: z.number().int().nonnegative("Stock must be a non-negative integer"),
+});

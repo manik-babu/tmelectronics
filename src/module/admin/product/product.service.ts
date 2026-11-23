@@ -48,8 +48,28 @@ const editProduct = async (productId: string, data: EditProductData) => {
         },
     });
 }
+const updateProductColor = async (colorId: string, data: { name: string; stock: number }) => {
+    const color = await prisma.color.count({
+        where: {
+            id: colorId,
+        },
+    });
+    if (color === 0) {
+        throw new AppError(404, `Color not found for the product`);
+    }
+    await prisma.color.update({
+        where: {
+            id: colorId,
+        },
+        data: {
+            name: data.name,
+            stock: data.stock,
+        },
+    });
+}
 
 export const productService = {
     addProduct,
     editProduct,
+    updateProductColor,
 }

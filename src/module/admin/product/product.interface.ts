@@ -27,3 +27,7 @@ export interface EditProductData {
     discounted_price: number | null;
     offer_name: string | null;
 }
+export interface EditProductColorData {
+    name: string;
+    stock: number;
+}
