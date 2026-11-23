@@ -24,3 +24,8 @@ export const editProductColorSchema = z.object({
     name: z.string().min(1, "Color name is required"),
     stock: z.number().int().nonnegative("Stock must be a non-negative integer"),
 });
+export const productColorSchema = z.object({
+    productId: z.string().min(1, "Product ID is required"),
+    name: z.string().min(1, "Color name is required"),
+    stock: z.number().int().nonnegative("Stock must be a non-negative integer"),
+});

@@ -4,7 +4,7 @@ import sendResponse from "../../../utils/sendResponse";
 import { uploadToCloudinary } from "../../../config/cloudinary";
 import { productSchema } from "./product.validation";
 import { productService } from "./product.service";
-import { EditProductColorData, EditProductData } from "./product.interface";
+import { EditProductColorData, EditProductData, ProductColorData } from "./product.interface";
 
 const addProduct = catchAsync(async (req: Request, res: Response) => {
     const { error, data } = productSchema.safeParse(JSON.parse(req.body.data));
@@ -73,8 +73,21 @@ const updateProductColor = catchAsync(async (req: Request, res: Response) => {
         data: null,
     });
 });
+const addProductColor = catchAsync(async (req: Request, res: Response) => {
+    const data = req.body as ProductColorData;
+
+    const color = await productService.addProductColor(data);
+    sendResponse(res, {
+        code: 201,
+        ok: true,
+        message: "Product color added successfully",
+        data: color,
+    });
+});
+
 export const productController = {
     addProduct,
     editProduct,
     updateProductColor,
+    addProductColor,
 }

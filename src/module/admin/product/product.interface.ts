@@ -31,3 +31,8 @@ export interface EditProductColorData {
     name: string;
     stock: number;
 }
+export interface ProductColorData {
+    productId: string;
+    name: string;
+    stock: number;
+}

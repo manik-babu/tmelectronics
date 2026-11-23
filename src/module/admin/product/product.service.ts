@@ -1,7 +1,7 @@
 import AppError from "../../../helper/appError";
 import { prisma } from "../../../lib/prisma";
 import { nanoId } from "../../../utils/nanoId";
-import { EditProductData, ProductSchema } from "./product.interface";
+import { EditProductColorData, EditProductData, ProductColorData, ProductSchema } from "./product.interface";
 
 
 
@@ -48,7 +48,7 @@ const editProduct = async (productId: string, data: EditProductData) => {
         },
     });
 }
-const updateProductColor = async (colorId: string, data: { name: string; stock: number }) => {
+const updateProductColor = async (colorId: string, data: EditProductColorData) => {
     const color = await prisma.color.count({
         where: {
             id: colorId,
@@ -67,9 +67,33 @@ const updateProductColor = async (colorId: string, data: { name: string; stock: 
         },
     });
 }
+const addProductColor = async (data: ProductColorData) => {
+    const product = await prisma.product.count({
+        where: {
+            id: data.productId,
+        },
+    });
+    if (product === 0) {
+        throw new AppError(404, `Product not found`);
+    }
+    const color = await prisma.color.create({
+        data: {
+            productId: data.productId,
+            name: data.name,
+            stock: data.stock,
+        },
+        select: {
+            id: true,
+            name: true,
+            stock: true,
+        }
+    });
+    return color;
+}
 
 export const productService = {
     addProduct,
     editProduct,
     updateProductColor,
+    addProductColor,
 }
