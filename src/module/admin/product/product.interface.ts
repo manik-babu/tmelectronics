@@ -18,3 +18,12 @@ export interface ProductColor {
     name: string;
     stock: number;
 }
+export interface EditProductData {
+    title: string;
+    description: string;
+    price: number;
+    brand_name: string;
+    category_name: string;
+    discounted_price: number | null;
+    offer_name: string | null;
+}

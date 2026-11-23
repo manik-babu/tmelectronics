@@ -1,6 +1,7 @@
+import AppError from "../../../helper/appError";
 import { prisma } from "../../../lib/prisma";
 import { nanoId } from "../../../utils/nanoId";
-import { ProductSchema } from "./product.interface";
+import { EditProductData, ProductSchema } from "./product.interface";
 
 
 
@@ -23,7 +24,32 @@ const addProduct = async ({ data, images }: ProductSchema) => {
     });
     return product;
 }
+const editProduct = async (productId: string, data: EditProductData) => {
+    const product = await prisma.product.count({
+        where: {
+            id: productId,
+        },
+    });
+    if (product === 0) {
+        throw new AppError(404, `Product not found`);
+    }
+    await prisma.product.update({
+        where: {
+            id: productId,
+        },
+        data: {
+            title: data.title,
+            description: data.description,
+            price: data.price,
+            brand_name: data.brand_name,
+            category_name: data.category_name,
+            discounted_price: data.discounted_price,
+            offer_name: data.offer_name,
+        },
+    });
+}
 
 export const productService = {
     addProduct,
+    editProduct,
 }

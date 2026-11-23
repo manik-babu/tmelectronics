@@ -4,6 +4,7 @@ import sendResponse from "../../../utils/sendResponse";
 import { uploadToCloudinary } from "../../../config/cloudinary";
 import { productSchema } from "./product.validation";
 import { productService } from "./product.service";
+import { EditProductData } from "./product.interface";
 
 const addProduct = catchAsync(async (req: Request, res: Response) => {
     const { error, data } = productSchema.safeParse(JSON.parse(req.body.data));
@@ -48,7 +49,19 @@ const addProduct = catchAsync(async (req: Request, res: Response) => {
         data: uploaded,
     });
 });
+const editProduct = catchAsync(async (req: Request, res: Response) => {
+    const productId = req.params.productId as string;
+    const data = req.body as EditProductData;
 
+    await productService.editProduct(productId, data);
+    sendResponse(res, {
+        code: 200,
+        ok: true,
+        message: "Product edited successfully",
+        data: null,
+    });
+});
 export const productController = {
     addProduct,
+    editProduct,
 }
