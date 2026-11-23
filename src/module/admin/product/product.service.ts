@@ -76,6 +76,15 @@ const addProductColor = async (data: ProductColorData) => {
     if (product === 0) {
         throw new AppError(404, `Product not found`);
     }
+    const existingColor = await prisma.color.count({
+        where: {
+            productId: data.productId,
+            name: data.name,
+        },
+    });
+    if (existingColor > 0) {
+        throw new AppError(400, `Color with name ${data.name} already exists for the product`);
+    }
     const color = await prisma.color.create({
         data: {
             productId: data.productId,
