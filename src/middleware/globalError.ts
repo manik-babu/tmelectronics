@@ -19,7 +19,7 @@ const globalErrorHandler = (err: Error, req: Request, res: Response, next: NextF
 
     if (err instanceof z.ZodError) {
         statusCode = status.BAD_REQUEST;
-        message = "Validation Error";
+        message = "Required fields are missing or invalid";
         zodErrors = err.issues.map((issue) => ({
             path: issue.path.join("."),
             message: issue.message
