@@ -39,9 +39,6 @@ model OrderItem {
     colorId      String
     color        Color   @relation(fields: [colorId], references: [id], onDelete: Cascade)
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
-
     @@index([orderId], name: "idx_order_item_order_id")
     @@index([productId], name: "idx_order_item_product_id")
     @@map("order_items")
