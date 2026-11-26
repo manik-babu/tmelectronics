@@ -13,4 +13,7 @@ router.put("/:productId", validateRequest(editProductSchema), productController.
 // product colors
 router.post("/colors", validateRequest(productColorSchema), productController.addProductColor);
 router.patch("/colors/:colorId", validateRequest(editProductColorSchema), productController.updateProductColor);
+
+// product images
+router.delete("/images/:imageId", productController.deleteProductImage);
 export const adminProductRouter = router;

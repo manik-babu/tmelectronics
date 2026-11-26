@@ -1,3 +1,5 @@
+import cloudinary from "../../../config/cloudinary";
+import { env } from "../../../config/env";
 import AppError from "../../../helper/appError";
 import { prisma } from "../../../lib/prisma";
 import { nanoId } from "../../../utils/nanoId";
@@ -99,10 +101,37 @@ const addProductColor = async (data: ProductColorData) => {
     });
     return color;
 }
+const deleteProductImage = async (imageId: string) => {
+    const image = await prisma.productImage.count({
+        where: {
+            url: {
+                contains: imageId,
+            }
+        },
+    });
+    if (image === 0) {
+        throw new AppError(404, `Image not found`);
+    }
+    try {
+        await prisma.productImage.deleteMany({
+            where: {
+                url: {
+                    contains: imageId,
+                }
+            },
+        });
+    }
+    catch (error) {
+        throw new AppError(500, `Failed to delete image`);
+    }
+    await cloudinary.uploader.destroy(`${env.CLOUDINARY.CLOUDINARY_FOLDER}/products/${imageId}`)
+
+}
 
 export const productService = {
     addProduct,
     editProduct,
     updateProductColor,
     addProductColor,
+    deleteProductImage,
 }

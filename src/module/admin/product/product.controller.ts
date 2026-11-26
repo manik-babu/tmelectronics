@@ -84,10 +84,22 @@ const addProductColor = catchAsync(async (req: Request, res: Response) => {
         data: color,
     });
 });
+const deleteProductImage = catchAsync(async (req: Request, res: Response) => {
+    const imageId = req.params.imageId as string;
+
+    await productService.deleteProductImage(imageId);
+    sendResponse(res, {
+        code: 200,
+        ok: true,
+        message: "Product image deleted successfully",
+        data: null,
+    });
+});
 
 export const productController = {
     addProduct,
     editProduct,
     updateProductColor,
     addProductColor,
+    deleteProductImage,
 }
