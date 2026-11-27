@@ -16,4 +16,5 @@ router.patch("/colors/:colorId", validateRequest(editProductColorSchema), produc
 
 // product images
 router.delete("/images/:imageId", productController.deleteProductImage);
+router.put("/images/:productId", upload.array("images", 4), productController.addProductImages);
 export const adminProductRouter = router;

@@ -127,6 +127,22 @@ const deleteProductImage = async (imageId: string) => {
     await cloudinary.uploader.destroy(`${env.CLOUDINARY.CLOUDINARY_FOLDER}/products/${imageId}`)
 
 }
+const addProductImages = async (productId: string, images: { url: string }[]) => {
+    const product = await prisma.product.count({
+        where: {
+            id: productId,
+        },
+    });
+    if (product === 0) {
+        throw new AppError(404, `Product not found`);
+    }
+    await prisma.productImage.createMany({
+        data: images.map(image => ({
+            productId,
+            url: image.url,
+        })),
+    });
+}
 
 export const productService = {
     addProduct,
@@ -134,4 +150,5 @@ export const productService = {
     updateProductColor,
     addProductColor,
     deleteProductImage,
+    addProductImages,
 }
