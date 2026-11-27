@@ -8,12 +8,14 @@ import { publicRouter } from "../module/public/public.routes";
 import { productRouter } from "../module/product/product.routes";
 import { cartRouter } from "../module/cart/cart.routes";
 import { userRouter } from "../module/user/user.routes";
+import { adminOrderRouter } from "../module/admin/order/order.routes";
 
 
 const router = Router();
 router.use("/auth", authRouter);
 router.use("/admin/products", auth(UserRole.ADMIN), adminProductRouter);
 router.use("/admin/catalog", auth(UserRole.ADMIN), catalogRouter);
+router.use("/admin/orders", auth(UserRole.ADMIN), adminOrderRouter);
 router.use("/users", auth(UserRole.USER), userRouter);
 router.use("/public", publicRouter);
 router.use("/products", productRouter);
