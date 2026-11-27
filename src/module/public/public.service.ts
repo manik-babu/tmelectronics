@@ -134,7 +134,7 @@ const productAvailabilityCheck = async (products: OrderProduct[]) => {
     }
     return quantitiesByColor;
 }
-const placeOrder = async (details: OrderDetails, products: OrderProductDetails[], totalAmount: number, quantitiesByColor: Map<string, number>) => {
+const placeOrder = async (userId: string | null, details: OrderDetails, products: OrderProductDetails[], totalAmount: number, quantitiesByColor: Map<string, number>) => {
     return prisma.$transaction(async (tx) => {
         const newOrder = await tx.order.create({
             data: {
@@ -142,7 +142,7 @@ const placeOrder = async (details: OrderDetails, products: OrderProductDetails[]
                 name: details.name,
                 phone: details.phone,
                 address: details.address,
-                userId: details.userId,
+                userId: userId,
                 note: details.note,
                 totalAmount,
             },

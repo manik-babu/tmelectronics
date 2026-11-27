@@ -68,6 +68,7 @@ const getGuestCartsDetails = catchAsync(async (req: Request, res: Response) => {
 });
 const placeOrder = catchAsync(async (req: Request, res: Response) => {
     const { details, products }: OrderRequest = req.body;
+    const userId = req.user === null ? null : req.user?.id as string;
 
     // Check product availability before placing the order
     const quantitiesByColor = await publicService.productAvailabilityCheck(products);
@@ -83,7 +84,7 @@ const placeOrder = catchAsync(async (req: Request, res: Response) => {
     }, 0);
 
     // Place the order using the service
-    const order = await publicService.placeOrder(details, orderProducts, totalAmount, quantitiesByColor);
+    const order = await publicService.placeOrder(userId, details, orderProducts, totalAmount, quantitiesByColor);
 
     sendResponse(res, {
         code: 200,

@@ -11,7 +11,6 @@ export const OrderSchema = z.object({
         name: z.string().nonempty("Name is required"),
         phone: z.string().nonempty("Phone number is required"),
         address: z.string().nonempty("Address is required"),
-        userId: z.string().nullable(),
         note: z.string().nullable(),
     }),
     products: z.array(z.object({
