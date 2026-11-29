@@ -83,7 +83,39 @@ const updateOrder = async (orderId: string, status: OrderStatus) => {
     });
 }
 
+const getOrderDetailsById = async (orderId: string) => {
+    const order = await prisma.order.findUnique({
+        where: {
+            id: orderId,
+        },
+        include: {
+            orderItems: {
+                include: {
+                    color: {
+                        select: {
+                            id: true,
+                            name: true,
+                            stock: true,
+                        }
+                    },
+                },
+                omit: {
+                    colorId: true,
+                    orderId: true,
+                }
+            }
+        }
+    });
+
+    if (!order) {
+        throw new AppError(404, "Order not found");
+    }
+
+    return order;
+}
+
 export const adminOrderService = {
     getOrders,
     updateOrder,
+    getOrderDetailsById,
 }

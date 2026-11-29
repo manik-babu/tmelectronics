@@ -7,5 +7,8 @@ import { updateOrderSchema } from "./order.validation";
 const router = Router();
 
 router.get("/", adminOrderController.getOrders);
+router.get("/:orderId", adminOrderController.getOrderDetailsById);
 router.patch("/:orderId", validateRequest(updateOrderSchema), adminOrderController.updateOrder);
+
+
 export const adminOrderRouter = router;
