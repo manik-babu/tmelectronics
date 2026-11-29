@@ -1,4 +1,5 @@
-import { Prisma } from "../../../../generated/prisma/client";
+import { OrderStatus, Prisma } from "../../../../generated/prisma/client";
+import AppError from "../../../helper/appError";
 import { prisma } from "../../../lib/prisma";
 import { OrderFilter } from "./order.interface";
 
@@ -56,7 +57,33 @@ const getOrders = async (filter: OrderFilter) => {
         }
     };
 }
+const updateOrder = async (orderId: string, status: OrderStatus) => {
+    const order = await prisma.order.findUnique({
+        where: {
+            id: orderId,
+        },
+        select: {
+            status: true,
+        }
+    });
+    if (!order) {
+        throw new AppError(404, "Order not found");
+    }
+    if (order.status === OrderStatus.CANCELLED) {
+        throw new AppError(400, "Cannot update a cancelled order");
+    }
+
+    await prisma.order.update({
+        where: {
+            id: orderId,
+        },
+        data: {
+            status: status as any,
+        },
+    });
+}
 
 export const adminOrderService = {
     getOrders,
+    updateOrder,
 }

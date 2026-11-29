@@ -16,7 +16,21 @@ const getOrders = catchAsync(async (req: Request, res: Response) => {
         data: orders,
     });
 });
+const updateOrder = catchAsync(async (req: Request, res: Response) => {
+    const orderId = req.params.orderId as string;
+    const { status } = req.body;
+
+    await adminOrderService.updateOrder(orderId, status);
+
+    sendResponse(res, {
+        code: 200,
+        ok: true,
+        message: "Order updated successfully",
+        data: null,
+    });
+});
 
 export const adminOrderController = {
     getOrders,
+    updateOrder,
 }
