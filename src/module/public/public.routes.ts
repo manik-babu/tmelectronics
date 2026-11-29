@@ -18,6 +18,6 @@ router.post("/carts", validateRequest(GuestCartsSchema), publicController.getGue
 // Orders
 router.post("/orders", optionalAuth, validateRequest(OrderSchema), publicController.placeOrder);
 router.patch("/orders/:orderId", optionalAuth, publicController.cancelOrder);
-router.get("/orders", validateRequest(OrderDetailsSchema), publicController.getGuestOrderDetails);
+router.get("/guests/orders", publicController.getGuestOrderDetails);
 router.get("/orders/:orderId", optionalAuth, publicController.getOrderDetailsById);
 export const publicRouter = router;

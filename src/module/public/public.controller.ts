@@ -107,7 +107,15 @@ const cancelOrder = catchAsync(async (req: Request, res: Response) => {
     });
 });
 const getGuestOrderDetails = catchAsync(async (req: Request, res: Response) => {
-    const { orders } = req.body;
+    let orders: string[] = [];
+    const order = req.query.orders as string[] | string | undefined;
+
+    if (Array.isArray(order)) {
+        orders = order;
+    } else if (typeof order === "string") {
+        orders = [order];
+    }
+
     const orderDetails = await publicService.getGuestOrderDetails(orders);
 
     sendResponse(res, {
