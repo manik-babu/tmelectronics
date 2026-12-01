@@ -58,6 +58,7 @@ model Product {
     rating           Decimal?  @db.Decimal(1, 1)
     title            String
     description      String?
+    isFeatured       Boolean   @default(false)
     price            Decimal   @db.Decimal(10, 2)
     discounted_price Decimal?  @db.Decimal(10, 2)
     offer_name       String?
